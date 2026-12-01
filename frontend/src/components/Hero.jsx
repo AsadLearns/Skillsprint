@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext"
 import ThreeWelcomeCanvas from "./ThreeWelcomeCanvas"
 import {
   ArrowRight,
-  Play,
   CheckCircle2,
   Box,
   Terminal,
@@ -55,52 +54,45 @@ function Hero() {
       <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
         {/* Left: copy */}
         <div className="animate-slide-up">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08] mb-6 text-slate-950 font-heading">
-            Stop collecting tutorials. <br className="hidden sm:inline" />
-            <span className="gradient-text">Master production engineering.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-[54px] font-bold tracking-tight leading-[1.1] mb-5 text-slate-950 font-display">
+            Learn what matters. <br className="hidden sm:inline" />
+            <span className="gradient-text">Finish what you start.</span>
           </h1>
 
-          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-lg mb-8 font-medium">
-            Select an engineering track. Receive an autonomous milestone graph, prove conceptual mastery through verified technical evaluations, and generate cryptographic proof of proficiency.
+          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-md mb-8 font-normal">
+            Pick a skill, follow a clear 4-week plan, and check your progress with short quizzes along the way.
           </p>
 
-          <div className="flex items-center gap-3.5 flex-wrap mb-8">
+          <div className="flex items-center gap-3 flex-wrap mb-7">
             <button
               onClick={handleStart}
-              className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-md hover:shadow-indigo-500/25 px-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-300 cursor-pointer hover:scale-[1.02] active:scale-[0.98] inline-flex items-center gap-2 group"
+              className="bg-slate-950 hover:bg-indigo-600 text-white shadow-sm px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer inline-flex items-center gap-2 group"
             >
-              <span>Start your first sprint</span>
+              <span>Start a free sprint</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
-            <a
-              href="#prompt-builder"
-              className="border border-slate-300 bg-white hover:bg-slate-50 hover:border-indigo-300 text-slate-800 px-5 py-3.5 rounded-xl font-bold text-sm transition-all duration-300 inline-flex items-center gap-2.5 shadow-sm"
-            >
-              <Play className="w-4 h-4 fill-indigo-600 text-indigo-600" />
-              <span>AI Prompt Builder</span>
-            </a>
             <Link
               to="/skills"
-              className="border border-slate-200 bg-white hover:bg-slate-50 hover:border-cyan-300 text-slate-700 px-5 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 inline-block shadow-sm"
+              className="border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 inline-block shadow-2xs"
             >
-              Browse Tracks
+              Browse skills
             </Link>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-mono text-slate-500 font-medium flex-wrap">
+          <div className="flex items-center gap-4 text-xs text-slate-500 font-medium flex-wrap">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              Free Forever
+              Free to use
             </span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300">·</span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
-              No Card Required
+              4-week plans
             </span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300">·</span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600" />
-              Production Stacks
+              Quick quizzes
             </span>
           </div>
         </div>
