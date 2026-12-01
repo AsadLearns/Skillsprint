@@ -19,6 +19,7 @@ import PromptBuilderPage from "./pages/PromptBuilderPage";
 import Skills from "./pages/Skills";
 
 import VantaBackground from "./components/VantaBackground";
+import LiveAuroraCanvas from "./components/LiveAuroraCanvas";
 import ScrollReveal from "./components/ScrollReveal";
 import CardTilt from "./components/CardTilt";
 import Cursor3DManager from "./components/Cursor3DManager";
@@ -67,7 +68,8 @@ function App() {
     <ErrorBoundary>
       <AuthProvider>
         <VantaBackground />
-        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-white/80 backdrop-blur-[1px]"></div>
+        <LiveAuroraCanvas />
+        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-white/40"></div>
         <ScrollToTop />
         <ScrollReveal />
         <CardTilt />

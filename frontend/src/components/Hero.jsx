@@ -45,7 +45,7 @@ function Hero() {
   const handleStart = () => navigate(user ? "/dashboard" : "/signup")
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/70 to-white text-slate-900">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white/75 via-slate-50/45 to-white/75 backdrop-blur-[1px] text-slate-900">
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-60"></div>
 
       {/* Ambient background soft glow */}

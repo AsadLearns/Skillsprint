@@ -7,7 +7,7 @@ const desc = "text-sm text-slate-600 leading-relaxed font-normal"
 
 function Features() {
   return (
-    <section id="features" className="reveal bg-white border-y border-slate-200 py-24 px-6 relative">
+    <section id="features" className="reveal bg-white/70 backdrop-blur-[2px] border-y border-slate-200/80 py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-end justify-between gap-4 border-b border-slate-200 pb-6 mb-12">
           <div>

@@ -225,7 +225,7 @@ export default function Dashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50/80 text-slate-900 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/55 text-slate-900 relative overflow-hidden">
       <CoolHeader activePage="dashboard" />
 
       <div className="max-w-6xl mx-auto px-6 py-10 relative z-10">
