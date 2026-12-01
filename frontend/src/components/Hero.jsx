@@ -9,7 +9,6 @@ import {
   Box,
   Terminal,
   ShieldCheck,
-  Cpu,
 } from "lucide-react"
 import {
   GoIcon,
@@ -56,12 +55,6 @@ function Hero() {
       <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
         {/* Left: copy */}
         <div className="animate-slide-up">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] bg-indigo-50 border border-indigo-200/80 text-indigo-700 mb-6 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
-            <Cpu className="w-3.5 h-3.5 text-indigo-600" />
-            <span>ENGINEERING CURRICULUM // AUTONOMOUS ROADMAPS</span>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08] mb-6 text-slate-950 font-heading">
             Stop collecting tutorials. <br className="hidden sm:inline" />
             <span className="gradient-text">Master production engineering.</span>
