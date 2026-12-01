@@ -1,5 +1,7 @@
+import { Map, CheckSquare, Flame, Bot, Award, ArrowRight } from "lucide-react"
+
 const card = "surface-card rounded-2xl border border-slate-200 bg-white p-7 hover:border-indigo-300 transition-all duration-300 shadow-sm hover:shadow-xl relative overflow-hidden group"
-const num = "inline-block font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 tracking-[0.2em] mb-4"
+const num = "inline-block font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 tracking-[0.2em]"
 const title = "text-xl font-extrabold text-slate-950 mb-2 group-hover:text-indigo-600 transition-colors font-heading"
 const desc = "text-sm text-slate-600 leading-relaxed font-normal"
 
@@ -20,7 +22,12 @@ function Features() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* AI Roadmaps — wide card */}
           <div className={`${card} md:col-span-2`}>
-            <p className={num}>01</p>
+            <div className="flex items-center justify-between mb-4">
+              <p className={num}>01</p>
+              <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200/80 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
+                <Map className="w-4 h-4" />
+              </div>
+            </div>
             <h3 className={title}>Type any skill, get a week-by-week plan</h3>
             <p className={desc}>No more guessing what to learn next. Every week has a topic, an AI study guide, and clear resources.</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6">
@@ -35,7 +42,12 @@ function Features() {
 
           {/* Quizzes */}
           <div className={card}>
-            <p className={num}>02</p>
+            <div className="flex items-center justify-between mb-4">
+              <p className={num}>02</p>
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
+                <CheckSquare className="w-4 h-4" />
+              </div>
+            </div>
             <h3 className={title}>Prove it before you move on</h3>
             <p className={desc}>Auto-generated milestone quizzes with instant scoring and answer review.</p>
             <div className="mt-6 space-y-2 font-mono text-[11px]">
@@ -54,7 +66,12 @@ function Features() {
 
           {/* Progress & streaks */}
           <div className={card}>
-            <p className={num}>03</p>
+            <div className="flex items-center justify-between mb-4">
+              <p className={num}>03</p>
+              <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform">
+                <Flame className="w-4 h-4" />
+              </div>
+            </div>
             <h3 className={title}>See yourself actually finishing</h3>
             <p className={desc}>Streaks, completion rates, and quiz averages across every active sprint.</p>
             <div className="flex items-end gap-1.5 mt-6 h-14">
@@ -62,27 +79,43 @@ function Features() {
                 <div key={i} className={`flex-1 rounded-sm ${i === 6 ? "bg-indigo-600" : "bg-slate-200"}`} style={{ height: `${h * 4}px` }}></div>
               ))}
             </div>
-            <p className="font-mono text-[10px] text-indigo-600 tracking-wider mt-2.5 font-bold">12-DAY STREAK</p>
+            <p className="font-mono text-[10px] text-indigo-600 tracking-wider mt-2.5 font-bold flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5 text-amber-500" />
+              12-DAY STREAK
+            </p>
           </div>
 
           {/* Sprinty */}
           <div className={card}>
-            <p className={num}>04</p>
+            <div className="flex items-center justify-between mb-4">
+              <p className={num}>04</p>
+              <div className="w-9 h-9 rounded-xl bg-violet-50 border border-violet-200/80 flex items-center justify-center text-violet-600 group-hover:scale-110 transition-transform">
+                <Bot className="w-4 h-4" />
+              </div>
+            </div>
             <h3 className={title}>An AI guide that knows your goals</h3>
             <p className={desc}>Chat with Sprinty to find your next skill — it can generate a roadmap right from the conversation.</p>
             <div className="mt-6 space-y-2 text-[11px]">
               <div className="rounded-lg rounded-br-sm bg-slate-100 border border-slate-200 px-3 py-2 text-slate-800 ml-8 shadow-xs">
                 what should I learn for backend?
               </div>
-              <div className="rounded-lg rounded-bl-sm bg-indigo-50 border border-indigo-200 px-3 py-2 text-indigo-800 font-semibold mr-8">
-                Node.js — 4-week sprint. <span className="underline underline-offset-2">Launch roadmap →</span>
+              <div className="rounded-lg rounded-bl-sm bg-indigo-50 border border-indigo-200 px-3 py-2 text-indigo-800 font-semibold mr-8 flex items-center gap-1">
+                <span>Node.js — 4-week sprint.</span>
+                <span className="underline underline-offset-2 inline-flex items-center gap-0.5">
+                  Launch <ArrowRight className="w-3 h-3" />
+                </span>
               </div>
             </div>
           </div>
 
           {/* Certificates */}
           <div className={card}>
-            <p className={num}>05</p>
+            <div className="flex items-center justify-between mb-4">
+              <p className={num}>05</p>
+              <div className="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-200/80 flex items-center justify-center text-cyan-600 group-hover:scale-110 transition-transform">
+                <Award className="w-4 h-4" />
+              </div>
+            </div>
             <h3 className={title}>Finish with something to show</h3>
             <p className={desc}>Complete the timeline and pass the final quiz at 60%+ to unlock a mastery certificate.</p>
             <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center shadow-xs">

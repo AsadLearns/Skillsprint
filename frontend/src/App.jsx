@@ -24,6 +24,8 @@ import CardTilt from "./components/CardTilt";
 import Cursor3DManager from "./components/Cursor3DManager";
 import CookieConsent from "./components/CookieConsent";
 import ComplianceModal from "./components/ComplianceModal";
+import CommandPalette from "./components/CommandPalette";
+import FocusTimer from "./components/FocusTimer";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,11 +41,26 @@ function ScrollToTop() {
 
 function App() {
   const [isComplianceOpen, setIsComplianceOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => setIsComplianceOpen(true);
+    const paletteHandler = () => setIsPaletteOpen(true);
+    const keyHandler = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+
     window.addEventListener("skillsprint:open-compliance", handler);
-    return () => window.removeEventListener("skillsprint:open-compliance", handler);
+    window.addEventListener("skillsprint:open-command-palette", paletteHandler);
+    window.addEventListener("keydown", keyHandler);
+    return () => {
+      window.removeEventListener("skillsprint:open-compliance", handler);
+      window.removeEventListener("skillsprint:open-command-palette", paletteHandler);
+      window.removeEventListener("keydown", keyHandler);
+    };
   }, []);
 
   return (
@@ -76,9 +93,15 @@ function App() {
           </Routes>
         </div>
 
-        {/* Global Privacy/Cookie Banner and Compliance Modal */}
+        {/* Global Privacy/Cookie Banner, Compliance Modal, Command Palette & Focus Timer */}
         <CookieConsent onOpenCompliance={() => setIsComplianceOpen(true)} />
         <ComplianceModal isOpen={isComplianceOpen} onClose={() => setIsComplianceOpen(false)} />
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onOpenCompliance={() => setIsComplianceOpen(true)}
+        />
+        <FocusTimer />
       </AuthProvider>
     </ErrorBoundary>
   );
