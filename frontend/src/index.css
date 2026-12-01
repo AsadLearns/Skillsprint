@@ -466,5 +466,46 @@ main .reveal,
     transform: none !important;
   }
 
+  .logo-letter,
+  .logo-aurora-orbit {
+    animation: none !important;
+    transform: none !important;
+  }
+
   body::after { display: none; }
+}
+
+/* Live Aurora Logo & Alphabet Wave Motion */
+@keyframes letterWave {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes auroraOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.logo-letter {
+  display: inline-block;
+  animation: letterWave 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 95ms);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.group:hover .logo-letter {
+  animation-duration: 1.2s;
+}
+
+.logo-aurora-orbit {
+  transform-origin: 12px 12px;
+  animation: auroraOrbit 7s linear infinite;
 }

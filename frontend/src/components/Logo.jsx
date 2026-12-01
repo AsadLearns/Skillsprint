@@ -3,20 +3,20 @@ import { useId } from 'react'
 // Bolt outline, shared by the lit front face and the extruded body behind it.
 const BOLT = 'M14.6 2.8L5.6 13.6H11.4L9.4 21.2L18.4 10.4H12.6L14.6 2.8Z'
 
-// Dimensional mark: a rounded tile with a lit top edge, and a bolt extruded
-// back-right so it reads as a solid object rather than a flat glyph.
-// Everything is vector, so it stays crisp at 24px in the navbar and at any
-// size elsewhere. IDs are per-instance — the navbar and footer both render
-// this, and duplicate gradient ids would cross-wire between them.
+/**
+ * Aurora-themed animated Logo mark matching LiveAuroraCanvas.
+ * Features a deep cosmic tile, animated aurora border ring, luminous bolt,
+ * and an orbiting golden-cyan spark particle.
+ */
 export default function Logo({ size = 'w-8 h-8', animated = true }) {
   const uid = useId().replace(/:/g, '')
   const face = `face-${uid}`
   const tile = `tile-${uid}`
-  const shine = `shine-${uid}`
+  const ring = `ring-${uid}`
   const glow = `glow-${uid}`
 
   return (
-    <span className={`inline-block ${animated ? 'logo-3d' : ''}`}>
+    <span className={`inline-block shrink-0 ${animated ? 'logo-3d' : ''}`}>
       <svg
         className={size}
         viewBox="0 0 24 24"
@@ -26,18 +26,20 @@ export default function Logo({ size = 'w-8 h-8', animated = true }) {
         aria-label="SkillSprint"
       >
         <defs>
-          <linearGradient id={tile} x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#1d4b76" />
-            <stop offset="1" stopColor="#101c30" />
+          <linearGradient id={tile} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#0f172a" />
+            <stop offset="0.55" stopColor="#1e1b4b" />
+            <stop offset="1" stopColor="#0f172a" />
           </linearGradient>
-          <linearGradient id={face} x1="6" y1="3" x2="17" y2="21" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#dff0ff" />
-            <stop offset="0.45" stopColor="#5cb8fa" />
-            <stop offset="1" stopColor="#2183d6" />
+          <linearGradient id={ring} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#6366f1" />
+            <stop offset="0.5" stopColor="#06b6d4" />
+            <stop offset="1" stopColor="#f59e0b" />
           </linearGradient>
-          <linearGradient id={shine} x1="4" y1="3" x2="20" y2="9" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#fff" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          <linearGradient id={face} x1="6" y1="3" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#e0f2fe" />
+            <stop offset="0.5" stopColor="#38bdf8" />
+            <stop offset="1" stopColor="#818cf8" />
           </linearGradient>
           <filter id={glow} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="1.1" result="b" />
@@ -48,7 +50,7 @@ export default function Logo({ size = 'w-8 h-8', animated = true }) {
           </filter>
         </defs>
 
-        {/* tile body + lit top edge */}
+        {/* Cosmic aurora tile */}
         <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill={`url(#${tile})`} />
         <rect
           x="1.5"
@@ -57,35 +59,73 @@ export default function Logo({ size = 'w-8 h-8', animated = true }) {
           height="21"
           rx="6.5"
           fill="none"
-          stroke="#5cb8fa"
-          strokeOpacity="0.35"
-          strokeWidth="1"
+          stroke={`url(#${ring})`}
+          strokeWidth="1.2"
+          strokeOpacity="0.85"
         />
-        {/* specular sweep across the top of the tile */}
-        <path d="M1.5 8.5V8a6.5 6.5 0 0 1 6.5-6.5h8A6.5 6.5 0 0 1 22.5 8v0.5Z" fill={`url(#${shine})`} />
 
-        {/* extruded body: the same silhouette pushed back-right, stroked so the
-            offset copy and the front face read as one solid mass */}
+        {/* Orbiting aurora spark */}
+        {animated && (
+          <g className="logo-aurora-orbit">
+            <circle cx="19.2" cy="5.2" r="1.15" fill="#fbbf24" filter={`url(#${glow})`} />
+            <circle cx="4.8" cy="18.8" r="0.9" fill="#22d3ee" />
+          </g>
+        )}
+
+        {/* Extruded bolt depth */}
         <path
           d={BOLT}
-          transform="translate(1.15 1.15)"
-          fill="#12385f"
-          stroke="#12385f"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
+          transform="translate(0.7, 0.8)"
+          fill="#312e81"
+          opacity="0.7"
         />
 
-        {/* lit front face */}
+        {/* Luminous front bolt */}
         <path
           d={BOLT}
           fill={`url(#${face})`}
-          stroke="#eaf6ff"
-          strokeOpacity="0.85"
-          strokeWidth="0.5"
-          strokeLinejoin="round"
           filter={`url(#${glow})`}
         />
       </svg>
+    </span>
+  )
+}
+
+/**
+ * Live alphabet-motion brand wordmark for SkillSprint.
+ * Each character floats in a continuous staggered wave synced with the aurora theme.
+ */
+export function BrandWordmark({ className = 'text-xl' }) {
+  const first = 'Skill'.split('')
+  const second = 'Sprint'.split('')
+
+  return (
+    <span
+      className={`inline-flex items-baseline font-display font-bold tracking-tight select-none ${className}`}
+      aria-label="SkillSprint"
+    >
+      <span className="text-slate-950 inline-flex">
+        {first.map((ch, idx) => (
+          <span
+            key={`s1-${idx}`}
+            className="logo-letter"
+            style={{ '--i': idx }}
+          >
+            {ch}
+          </span>
+        ))}
+      </span>
+      <span className="inline-flex">
+        {second.map((ch, idx) => (
+          <span
+            key={`s2-${idx}`}
+            className="logo-letter gradient-text"
+            style={{ '--i': first.length + idx }}
+          >
+            {ch}
+          </span>
+        ))}
+      </span>
     </span>
   )
 }

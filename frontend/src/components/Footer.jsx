@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Logo from './Logo'
+import Logo, { BrandWordmark } from './Logo'
 
 function Footer() {
   return (
@@ -13,7 +13,7 @@ function Footer() {
             <Logo size="w-9 h-9" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-slate-900 font-extrabold text-xl tracking-tight font-heading">SkillSprint</span>
+                <BrandWordmark className="text-xl" />
                 <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">ENGINE</span>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">High-velocity developer learning platform</p>

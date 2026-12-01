@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import Logo from './Logo'
+import Logo, { BrandWordmark } from './Logo'
 import {
   Sparkles,
   Compass,
@@ -39,11 +39,7 @@ function Navbar() {
       <nav className="nav-surface relative border-b border-slate-200/80 px-6 py-3.5 flex items-center justify-between bg-white/85 backdrop-blur-md shadow-sm">
         <Link to="/" className="flex items-center gap-2.5 group">
           <Logo />
-          <div className="flex items-center gap-2">
-            <span className="font-display text-xl font-bold tracking-tight text-slate-950 group-hover:text-indigo-600 transition-colors">
-              Skill<span className="gradient-text font-bold">Sprint</span>
-            </span>
-          </div>
+          <BrandWordmark className="text-xl" />
         </Link>
 
         <div className="hidden lg:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600 font-semibold">

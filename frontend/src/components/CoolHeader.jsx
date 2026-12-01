@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom'
-import Logo from './Logo'
+import Logo, { BrandWordmark } from './Logo'
 import { Map, ShieldAlert, Mic, Brain, LayoutDashboard, Search, User } from 'lucide-react'
 
 /**
@@ -28,9 +28,7 @@ export default function CoolHeader({ onOpenWarRoom, onOpenViva }) {
           title="Go to Home"
         >
           <Logo size="w-7 h-7 sm:w-8 sm:h-8" />
-          <span className="font-display font-bold text-xl tracking-tight text-slate-950 group-hover:text-indigo-600 transition-colors">
-            Skill<span className="gradient-text font-bold">Sprint</span>
-          </span>
+          <BrandWordmark className="text-xl" />
         </button>
 
         {/* Center: Clean Niche Navigation */}
