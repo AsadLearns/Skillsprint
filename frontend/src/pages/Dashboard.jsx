@@ -234,13 +234,13 @@ export default function Dashboard() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
-              Sprint Intelligence Terminal
+              COMMAND CENTER · ACTIVE WORKSPACE
             </div>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 tracking-tight font-heading">
-              Welcome back, <span className="gradient-text">{user?.name}</span>
+            <h1 className="text-3xl md:text-4xl font-bold text-slate-950 tracking-tight font-display">
+              Ready to sprint, <span className="gradient-text">{user?.name}</span>
             </h1>
             <p className="text-slate-600 mt-1.5 font-medium text-sm md:text-base">
-              Track active sprints, review milestone quizzes, and engineer your stack.
+              Your active engineering tracks, milestone evaluations, and skill telemetry in one workspace.
             </p>
           </div>
 
@@ -397,17 +397,21 @@ export default function Dashboard() {
                     </div>
 
                     {safeRoadmaps.length === 0 ? (
-                      <div className="text-center py-10 bg-slate-50/80 border border-dashed border-slate-300 rounded-2xl p-6">
-                        <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mx-auto mb-3 text-indigo-600">
-                          <Map className="w-6 h-6" />
+                      <div className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-indigo-600 shrink-0">
+                            <Map className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="text-slate-900 font-bold text-sm">No roadmap tracks yet</p>
+                            <p className="text-slate-500 text-xs">Build a 4-week AI curriculum in seconds.</p>
+                          </div>
                         </div>
-                        <p className="text-slate-700 font-semibold text-sm mb-1">No roadmap tracks created yet</p>
-                        <p className="text-slate-500 text-xs mb-5">Generate an AI-structured 4-week curriculum to begin.</p>
                         <button
                           onClick={() => navigate('/roadmap')}
-                          className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs px-5 py-2.5 rounded-xl font-bold cursor-pointer transition shadow-sm inline-flex items-center gap-1.5"
+                          className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 shrink-0"
                         >
-                          <span>Generate first roadmap</span>
+                          <span>Generate roadmap</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -467,17 +471,21 @@ export default function Dashboard() {
                     </div>
 
                     {safeQuizzes.length === 0 ? (
-                      <div className="text-center py-10 bg-slate-50/80 border border-dashed border-slate-300 rounded-2xl p-6">
-                        <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mx-auto mb-3 text-violet-600">
-                          <Brain className="w-6 h-6" />
+                      <div className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-violet-600 shrink-0">
+                            <Brain className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="text-slate-900 font-bold text-sm">No quiz logs yet</p>
+                            <p className="text-slate-500 text-xs">Test your concepts with milestone checks.</p>
+                          </div>
                         </div>
-                        <p className="text-slate-700 font-semibold text-sm mb-1">No quiz logs recorded</p>
-                        <p className="text-slate-500 text-xs mb-5">Verify your concepts with adaptive milestone quizzes.</p>
                         <button
                           onClick={() => navigate('/quiz')}
-                          className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs px-5 py-2.5 rounded-xl font-bold transition cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                          className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs px-4 py-2.5 rounded-xl font-bold transition cursor-pointer shadow-xs inline-flex items-center gap-1.5 shrink-0"
                         >
-                          <span>Start a quiz</span>
+                          <span>Start quiz</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
