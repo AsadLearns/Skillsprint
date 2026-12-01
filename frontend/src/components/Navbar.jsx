@@ -40,11 +40,8 @@ function Navbar() {
         <Link to="/" className="flex items-center gap-2.5 group">
           <Logo />
           <div className="flex items-center gap-2">
-            <span className="font-sans text-xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
-              Skill
-              <span className="font-cursive text-2xl font-bold text-indigo-600 ml-0.5">
-                Sprint
-              </span>
+            <span className="font-display text-xl font-bold tracking-tight text-slate-950 group-hover:text-indigo-600 transition-colors">
+              Skill<span className="gradient-text font-bold">Sprint</span>
             </span>
           </div>
         </Link>

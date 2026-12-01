@@ -47,7 +47,7 @@ export default function FocusTimer() {
       <button
         type="button"
         onClick={() => setExpanded(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:border-indigo-300 text-slate-800 text-xs font-mono font-bold transition-all cursor-pointer group"
+        className="fixed bottom-6 right-24 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:border-indigo-300 text-slate-800 text-xs font-mono font-bold transition-all cursor-pointer group"
         title="Open Sprint Focus Timer"
       >
         <span
@@ -62,7 +62,7 @@ export default function FocusTimer() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 w-72 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-4 text-slate-800 animate-slide-up">
+    <div className="fixed bottom-6 right-24 z-40 w-72 bg-white/95 backdrop-blur-xl rounded-2xl border border-slate-200 shadow-2xl p-4 text-slate-800 animate-slide-up">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">

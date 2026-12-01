@@ -45,6 +45,7 @@ export default {
       fontFamily: {
         sans: ["Plus Jakarta Sans", "Outfit", "system-ui", "-apple-system", "sans-serif"],
         heading: ["Outfit", "Plus Jakarta Sans", "sans-serif"],
+        display: ["Space Grotesk", "Outfit", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       boxShadow: {

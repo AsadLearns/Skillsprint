@@ -14,18 +14,15 @@ export default function CoolHeader({ onOpenWarRoom, onOpenViva }) {
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-xl border-b border-slate-200/80 transition-all select-none shadow-2xs">
       <nav className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
         
-        {/* Left: Clean Brand with Subtle Cursive Accent */}
+        {/* Left: Clean Geometric Brand Typography */}
         <div
           className="flex items-center gap-2.5 cursor-pointer group"
           onClick={() => navigate('/dashboard')}
         >
           <Logo size="w-7 h-7 sm:w-8 sm:h-8" />
           <div className="flex items-baseline">
-            <span className="font-sans font-bold text-xl tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
-              Skill
-              <span className="font-cursive text-2xl font-bold text-indigo-600 ml-0.5">
-                Sprint
-              </span>
+            <span className="font-display font-bold text-xl tracking-tight text-slate-950 group-hover:text-indigo-600 transition-colors">
+              Skill<span className="gradient-text font-bold">Sprint</span>
             </span>
           </div>
         </div>
