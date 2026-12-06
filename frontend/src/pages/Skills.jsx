@@ -140,9 +140,9 @@ const CATEGORIES = [
 ];
 
 const levelBadge = {
-  Beginner: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Intermediate: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  Advanced: "bg-violet-50 text-violet-700 border-violet-200",
+  Beginner: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
+  Intermediate: "bg-purple-500/20 text-purple-200 border-purple-400/35",
+  Advanced: "bg-pink-500/15 text-pink-300 border-pink-400/30",
 };
 
 function Skills() {
@@ -169,34 +169,33 @@ function Skills() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/50">
+    <div className="min-h-screen flex flex-col bg-transparent text-white">
       <Navbar />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-16">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] bg-indigo-50 border border-indigo-200 text-indigo-700 mb-4 font-bold">
-            <Sparkles className="w-3.5 h-3.5" />
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 py-14">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.2em] bg-purple-950/80 border border-purple-500/35 text-purple-200 mb-4 font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-fuchsia-400" />
             <span>Curated Engineering Tracks</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-slate-950 tracking-tight font-heading mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight font-display mb-4">
             Choose Your <span className="gradient-text">Mastery Sprint</span>
           </h1>
-          <p className="text-slate-600 text-base md:text-lg font-medium">
-            Every track compiles into a 4-week dependency roadmap with AI study guides, milestone quizzes, and verification certificates.
+          <p className="text-purple-200/80 text-base md:text-lg font-normal">
+            Pick any track to get a clear 4-week plan and quick quizzes.
           </p>
         </div>
 
         {/* Search & Filter Controls */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-8 space-y-4">
+        <div className="surface-card rounded-2xl p-4 mb-8 space-y-4">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search skills, frameworks, or topics (e.g., React, RAG, Docker, Go)..."
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-400 focus:bg-white transition"
+              className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#0b0716]/90 border border-purple-500/30 text-sm text-white placeholder:text-purple-300/40 focus:outline-none focus:border-fuchsia-400 transition"
             />
           </div>
 
@@ -210,8 +209,8 @@ function Skills() {
                   onClick={() => setCategory(id)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer border ${
                     active
-                      ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900"
+                      ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border-purple-400 shadow-sm"
+                      : "bg-purple-950/60 text-purple-200 border-purple-500/30 hover:bg-purple-900/60 hover:text-white"
                   }`}
                 >
                   <CatIcon className="w-3.5 h-3.5" />
@@ -222,10 +221,9 @@ function Skills() {
           </div>
         </div>
 
-        {/* Grid */}
         {filteredSkills.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
-            <p className="text-slate-600 font-semibold mb-3">
+          <div className="surface-card rounded-3xl p-12 text-center">
+            <p className="text-purple-200 font-semibold mb-3">
               No tracks matched &ldquo;{search}&rdquo;.
             </p>
             <button
@@ -234,24 +232,24 @@ function Skills() {
                 setSearch("");
                 setCategory("All");
               }}
-              className="text-xs font-bold text-indigo-600 hover:underline cursor-pointer"
+              className="text-xs font-bold text-fuchsia-400 hover:underline cursor-pointer"
             >
               Reset filters
             </button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredSkills.map((skill) => {
               const SkillIcon = skill.Icon;
               return (
                 <div
                   key={skill.name}
                   onClick={handleLaunch}
-                  className="surface-card group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                  className="surface-card group rounded-2xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center group-hover:scale-105 group-hover:border-indigo-200 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-purple-950/80 border border-purple-500/30 flex items-center justify-center group-hover:scale-105 transition-transform">
                         <SkillIcon className="w-7 h-7" />
                       </div>
                       <span
@@ -263,11 +261,11 @@ function Skills() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-extrabold text-slate-950 group-hover:text-indigo-600 transition-colors font-heading mb-2">
+                    <h2 className="text-lg font-bold text-white group-hover:text-fuchsia-300 transition-colors font-display mb-2">
                       {skill.name}
                     </h2>
 
-                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs text-purple-200/75 leading-relaxed mb-4">
                       {skill.description}
                     </p>
 
@@ -275,7 +273,7 @@ function Skills() {
                       {skill.topics.map((topic) => (
                         <span
                           key={topic}
-                          className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/70"
+                          className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-purple-950/80 text-purple-200 border border-purple-500/25"
                         >
                           {topic}
                         </span>
@@ -283,12 +281,12 @@ function Skills() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                  <div className="pt-4 border-t border-purple-500/20 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-purple-300/80 font-semibold">
+                      <Clock className="w-3.5 h-3.5 text-fuchsia-400" />
                       {skill.duration}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-fuchsia-300 group-hover:translate-x-0.5 transition-transform">
                       Start Sprint <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>

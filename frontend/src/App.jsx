@@ -70,7 +70,7 @@ function App() {
       <AuthProvider>
         <VantaBackground />
         <LiveAuroraCanvas />
-        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-white/40"></div>
+        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-[#090611]/25"></div>
         <ScrollToTop />
         <ScrollReveal />
         <CardTilt />

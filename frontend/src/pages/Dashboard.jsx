@@ -225,21 +225,21 @@ export default function Dashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50/55 text-slate-900 relative overflow-hidden">
+    <div className="min-h-screen bg-transparent text-white relative overflow-hidden">
       <CoolHeader activePage="dashboard" />
 
-      <div className="max-w-6xl mx-auto px-6 py-10 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-10 relative z-10">
         {/* Header section */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 mb-8 animate-slide-up">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/80 border border-purple-500/35 text-purple-200 font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-pulse"></span>
               COMMAND CENTER · ACTIVE WORKSPACE
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-950 tracking-tight font-display">
+            <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight font-display">
               Ready to sprint, <span className="gradient-text">{user?.name}</span>
             </h1>
-            <p className="text-slate-600 mt-1.5 font-medium text-sm md:text-base">
+            <p className="text-purple-200/80 mt-1.5 font-medium text-sm md:text-base">
               Your active engineering tracks, milestone evaluations, and skill telemetry in one workspace.
             </p>
           </div>
@@ -247,16 +247,16 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => navigate('/profile')}
-            className="flex items-center gap-3 bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm cursor-pointer hover:border-indigo-300 hover:shadow-md transition-all duration-300 group text-left shrink-0"
+            className="flex items-center gap-3 bg-[#140c28]/85 backdrop-blur-md border border-purple-500/35 px-4 py-3 rounded-2xl shadow-sm cursor-pointer hover:border-fuchsia-400 hover:shadow-md transition-all duration-300 group text-left shrink-0"
           >
-            <div className="w-10 h-10 bg-gradient-to-tr from-indigo-600 to-cyan-500 rounded-xl flex items-center justify-center text-white font-black text-base shadow-sm">
+            <div className="w-10 h-10 bg-gradient-to-tr from-purple-600 to-pink-500 rounded-xl flex items-center justify-center text-white font-black text-base shadow-sm">
               {user?.name?.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+              <p className="text-sm font-bold text-white group-hover:text-fuchsia-300 transition-colors">
                 {user?.name}
               </p>
-              <p className="text-[11px] font-mono font-bold text-indigo-600 uppercase tracking-wider">
+              <p className="text-[11px] font-mono font-bold text-purple-300 uppercase tracking-wider">
                 {user?.title || 'Engineer Pro'}
               </p>
             </div>
@@ -270,18 +270,18 @@ export default function Dashboard() {
             return (
               <div
                 key={s.label}
-                className={`surface-card rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 hover:border-indigo-300 hover:shadow-md border border-slate-200/90 bg-white shadow-sm animate-slide-up ${s.delay}`}
+                className={`surface-card rounded-2xl p-5 flex items-center gap-4 transition-all duration-300 animate-slide-up ${s.delay}`}
               >
                 <div
-                  className={`${s.iconBg} w-12 h-12 rounded-xl border flex items-center justify-center shrink-0`}
+                  className="bg-purple-950/80 text-fuchsia-300 border-purple-500/35 w-12 h-12 rounded-xl border flex items-center justify-center shrink-0"
                 >
                   <StatIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-slate-500 font-mono font-bold uppercase tracking-wider whitespace-nowrap">
+                  <p className="text-[11px] text-purple-300/80 font-mono font-bold uppercase tracking-wider whitespace-nowrap">
                     {s.label}
                   </p>
-                  <p className={`text-2xl font-black mt-0.5 leading-none ${s.color}`}>
+                  <p className="text-2xl font-black mt-0.5 leading-none text-white">
                     <AnimatedCounter value={s.rawVal} suffix={s.suffix} />
                   </p>
                 </div>
@@ -292,15 +292,15 @@ export default function Dashboard() {
 
         {/* Navigation Switch + Quick Actions Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div className="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs self-start">
+          <div className="inline-flex items-center gap-1.5 bg-[#120b24]/85 p-1.5 rounded-2xl border border-purple-500/30 shadow-xs self-start">
             {tabs.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 onClick={() => setActiveTab(id)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-2 ${
                   activeTab === id
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
+                    ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-xs'
+                    : 'text-purple-200/80 hover:text-white hover:bg-purple-900/40'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -312,16 +312,16 @@ export default function Dashboard() {
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => navigate('/roadmap')}
-              className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
             >
               <Map className="w-3.5 h-3.5" />
               <span>New Roadmap</span>
             </button>
             <button
               onClick={() => navigate('/quiz')}
-              className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-purple-950/70 hover:bg-purple-900/70 border border-purple-500/35 text-purple-100 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
             >
-              <Brain className="w-3.5 h-3.5 text-indigo-600" />
+              <Brain className="w-3.5 h-3.5 text-fuchsia-400" />
               <span>Take Quiz</span>
             </button>
           </div>
@@ -376,20 +376,20 @@ export default function Dashboard() {
             {activeTab === 'overview' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 {/* Active Roadmaps (7 cols) */}
-                <div className="lg:col-span-7 surface-card rounded-3xl border border-slate-200 bg-white shadow-sm p-6 flex flex-col justify-between">
+                <div className="lg:col-span-7 surface-card rounded-3xl p-6 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
+                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-purple-500/20">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+                        <div className="w-8 h-8 rounded-lg bg-purple-950/80 border border-purple-500/35 flex items-center justify-center text-fuchsia-300">
                           <Map className="w-4 h-4" />
                         </div>
-                        <h2 className="font-extrabold text-slate-950 text-lg tracking-tight font-heading">
+                        <h2 className="font-bold text-white text-lg tracking-tight font-display">
                           Active Roadmaps
                         </h2>
                       </div>
                       <button
                         onClick={() => navigate('/roadmap')}
-                        className="text-xs font-mono font-bold text-indigo-600 hover:text-indigo-800 transition cursor-pointer inline-flex items-center gap-1"
+                        className="text-xs font-mono font-bold text-fuchsia-300 hover:text-white transition cursor-pointer inline-flex items-center gap-1"
                       >
                         <span>View all</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -397,19 +397,19 @@ export default function Dashboard() {
                     </div>
 
                     {safeRoadmaps.length === 0 ? (
-                      <div className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="bg-purple-950/50 border border-dashed border-purple-500/35 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-indigo-600 shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-purple-900/50 border border-purple-500/35 flex items-center justify-center text-fuchsia-300 shrink-0">
                             <Map className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="text-slate-900 font-bold text-sm">No roadmap tracks yet</p>
-                            <p className="text-slate-500 text-xs">Build a 4-week AI curriculum in seconds.</p>
+                            <p className="text-white font-bold text-sm">No roadmap tracks yet</p>
+                            <p className="text-purple-200/70 text-xs">Build a 4-week AI curriculum in seconds.</p>
                           </div>
                         </div>
                         <button
                           onClick={() => navigate('/roadmap')}
-                          className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 shrink-0"
+                          className="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold cursor-pointer transition shadow-sm inline-flex items-center gap-1.5 shrink-0"
                         >
                           <span>Generate roadmap</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -421,23 +421,21 @@ export default function Dashboard() {
                           <div
                             key={r._id}
                             onClick={() => navigate('/roadmap', { state: { autoLoadRoadmapId: r._id } })}
-                            className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/40 border border-slate-200 hover:border-indigo-300 cursor-pointer transition-all duration-200"
+                            className="flex items-center gap-4 p-3.5 rounded-2xl bg-purple-950/45 hover:bg-purple-900/50 border border-purple-500/25 hover:border-fuchsia-400/50 cursor-pointer transition-all duration-200"
                           >
                             <div
-                              className={`w-11 h-11 rounded-xl ${
-                                skillColors[r.skill] || 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                              } flex items-center justify-center font-black text-sm shrink-0`}
+                              className="w-11 h-11 rounded-xl bg-purple-900/60 text-fuchsia-300 border border-purple-500/35 flex items-center justify-center font-black text-sm shrink-0"
                             >
                               {r.skill.charAt(0)}
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex justify-between items-center mb-1.5">
-                                <span className="font-bold text-slate-900 text-sm truncate">{r.skill}</span>
-                                <span className="text-xs font-mono font-black text-indigo-600">{r.progress}%</span>
+                                <span className="font-bold text-white text-sm truncate">{r.skill}</span>
+                                <span className="text-xs font-mono font-black text-fuchsia-300">{r.progress}%</span>
                               </div>
-                              <div className="bg-slate-200/70 rounded-full h-2 overflow-hidden">
+                              <div className="bg-purple-950 rounded-full h-2 overflow-hidden border border-purple-500/25">
                                 <div
-                                  className="bg-gradient-to-r from-indigo-600 to-cyan-500 h-2 rounded-full transition-all duration-500"
+                                  className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all duration-500"
                                   style={{ width: `${r.progress}%` }}
                                 />
                               </div>
@@ -450,20 +448,20 @@ export default function Dashboard() {
                 </div>
 
                 {/* Recent Quizzes (5 cols) */}
-                <div className="lg:col-span-5 surface-card rounded-3xl border border-slate-200 bg-white shadow-sm p-6 flex flex-col justify-between">
+                <div className="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
+                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-purple-500/20">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-600">
+                        <div className="w-8 h-8 rounded-lg bg-purple-950/80 border border-purple-500/35 flex items-center justify-center text-fuchsia-300">
                           <Brain className="w-4 h-4" />
                         </div>
-                        <h2 className="font-extrabold text-slate-950 text-lg tracking-tight font-heading">
+                        <h2 className="font-bold text-white text-lg tracking-tight font-display">
                           Recent Quizzes
                         </h2>
                       </div>
                       <button
                         onClick={() => navigate('/quiz')}
-                        className="text-xs font-mono font-bold text-indigo-600 hover:text-indigo-800 transition cursor-pointer inline-flex items-center gap-1"
+                        className="text-xs font-mono font-bold text-fuchsia-300 hover:text-white transition cursor-pointer inline-flex items-center gap-1"
                       >
                         <span>Take quiz</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -471,19 +469,19 @@ export default function Dashboard() {
                     </div>
 
                     {safeQuizzes.length === 0 ? (
-                      <div className="bg-slate-50/90 border border-dashed border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="bg-purple-950/50 border border-dashed border-purple-500/35 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-violet-600 shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-purple-900/50 border border-purple-500/35 flex items-center justify-center text-fuchsia-300 shrink-0">
                             <Brain className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="text-slate-900 font-bold text-sm">No quiz logs yet</p>
-                            <p className="text-slate-500 text-xs">Test your concepts with milestone checks.</p>
+                            <p className="text-white font-bold text-sm">No quiz logs yet</p>
+                            <p className="text-purple-200/70 text-xs">Test your concepts with milestone checks.</p>
                           </div>
                         </div>
                         <button
                           onClick={() => navigate('/quiz')}
-                          className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs px-4 py-2.5 rounded-xl font-bold transition cursor-pointer shadow-xs inline-flex items-center gap-1.5 shrink-0"
+                          className="bg-purple-950/80 hover:bg-purple-900 border border-purple-500/35 text-purple-100 text-xs px-4 py-2.5 rounded-xl font-bold transition cursor-pointer inline-flex items-center gap-1.5 shrink-0"
                         >
                           <span>Start quiz</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -495,26 +493,26 @@ export default function Dashboard() {
                           <div
                             key={q._id}
                             onClick={() => navigate('/quiz', { state: { resumeQuiz: q } })}
-                            className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/40 border border-slate-200 hover:border-indigo-300 cursor-pointer transition-all duration-200"
+                            className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-purple-950/45 hover:bg-purple-900/50 border border-purple-500/25 hover:border-fuchsia-400/50 cursor-pointer transition-all duration-200"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-9 h-9 bg-violet-50 border border-violet-200 text-violet-600 rounded-xl flex items-center justify-center shrink-0">
+                              <div className="w-9 h-9 bg-purple-900/60 border border-purple-500/35 text-fuchsia-300 rounded-xl flex items-center justify-center shrink-0">
                                 <Brain className="w-4 h-4" />
                               </div>
                               <div className="min-w-0">
-                                <p className="font-bold text-slate-900 text-sm leading-tight truncate">{q.topic}</p>
-                                <p className="text-[11px] font-mono text-slate-500 mt-0.5">{q.skill}</p>
+                                <p className="font-bold text-white text-sm leading-tight truncate">{q.topic}</p>
+                                <p className="text-[11px] font-mono text-purple-300/70 mt-0.5">{q.skill}</p>
                               </div>
                             </div>
                             <div
                               className={`text-xs font-mono font-bold px-2.5 py-1 rounded-full border shrink-0 ${
                                 q.score >= 80
-                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
                                   : q.score >= 50
-                                  ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                  ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
                                   : q.completed
-                                  ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                  : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                                  ? 'bg-rose-500/15 text-rose-300 border-rose-400/30'
+                                  : 'bg-purple-500/20 text-purple-200 border-purple-400/35'
                               }`}
                             >
                               {q.completed ? `${q.score}%` : 'Resume'}
@@ -527,35 +525,35 @@ export default function Dashboard() {
                 </div>
 
                 {/* Accelerated Sprinting Banner (12 cols) */}
-                <div className="lg:col-span-12 bg-gradient-to-br from-indigo-50 via-white to-cyan-50/70 rounded-3xl p-7 md:p-8 text-slate-900 relative overflow-hidden shadow-sm border border-indigo-200/70">
-                  <div className="absolute right-0 bottom-0 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl -mr-20 -mb-20 pointer-events-none"></div>
+                <div className="lg:col-span-12 surface-card rounded-3xl p-7 md:p-8 text-white relative overflow-hidden">
+                  <div className="absolute right-0 bottom-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl -mr-20 -mb-20 pointer-events-none"></div>
 
                   <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100/80 border border-indigo-200 text-indigo-700 font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5">
-                        <Zap className="w-3 h-3 text-indigo-600" />
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/80 border border-purple-500/35 text-purple-200 font-mono text-[10px] font-bold uppercase tracking-wider mb-2.5">
+                        <Zap className="w-3 h-3 text-fuchsia-400" />
                         ACCELERATED SPRINTING
                       </div>
-                      <h2 className="text-2xl md:text-3xl font-black mb-1.5 tracking-tight text-slate-950 font-heading">
+                      <h2 className="text-2xl md:text-3xl font-bold mb-1.5 tracking-tight text-white font-display">
                         Ready to learn something new?
                       </h2>
-                      <p className="text-slate-600 text-sm font-medium max-w-xl">
-                        Generate an advanced, structured learning roadmap for any technical skill with week-by-week milestones and AI study guides.
+                      <p className="text-purple-200/80 text-sm font-medium max-w-xl">
+                        Generate a structured 4-week roadmap for any skill with quick milestone quizzes.
                       </p>
                     </div>
                     <div className="flex gap-3 flex-wrap shrink-0">
                       <button
                         onClick={() => navigate('/roadmap')}
-                        className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs px-5 py-3 rounded-xl cursor-pointer transition shadow-sm inline-flex items-center gap-2"
+                        className="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs px-5 py-3 rounded-xl cursor-pointer transition shadow-sm inline-flex items-center gap-2"
                       >
                         <Map className="w-4 h-4" />
                         <span>New Roadmap</span>
                       </button>
                       <button
                         onClick={() => navigate('/quiz')}
-                        className="bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-xs px-5 py-3 rounded-xl transition cursor-pointer shadow-xs inline-flex items-center gap-2"
+                        className="bg-purple-950/80 border border-purple-500/35 hover:bg-purple-900 text-purple-100 font-semibold text-xs px-5 py-3 rounded-xl transition cursor-pointer inline-flex items-center gap-2"
                       >
-                        <Brain className="w-4 h-4 text-indigo-600" />
+                        <Brain className="w-4 h-4 text-fuchsia-400" />
                         <span>Take Quiz</span>
                       </button>
                     </div>
