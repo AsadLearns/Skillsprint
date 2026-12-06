@@ -53,7 +53,7 @@ function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6"
+          className="lg:col-span-6 surface-card rounded-3xl p-7 sm:p-10"
         >
           <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[66px] font-bold tracking-tight leading-[1.06] mb-6 text-white font-display">
             Learn what matters. <br className="hidden sm:inline" />

@@ -19,11 +19,10 @@ import Profile from "./pages/Profile";
 import PromptBuilderPage from "./pages/PromptBuilderPage";
 import Skills from "./pages/Skills";
 
-import VantaBackground from "./components/VantaBackground";
-import LiveAuroraCanvas from "./components/LiveAuroraCanvas";
 import ScrollReveal from "./components/ScrollReveal";
 import CardTilt from "./components/CardTilt";
 import Cursor3DManager from "./components/Cursor3DManager";
+import LiveAuroraCanvas from "./components/LiveAuroraCanvas";
 import CookieConsent from "./components/CookieConsent";
 import ComplianceModal from "./components/ComplianceModal";
 import CommandPalette from "./components/CommandPalette";
@@ -68,9 +67,19 @@ function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <VantaBackground />
+        {/* Cross-browser fixed Purple BAPE Camo background layer */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none bape-camo-bg"
+          style={{
+            backgroundImage: "url('/bape-purple-camo.jpg')",
+            backgroundPosition: "center center",
+            backgroundRepeat: "repeat",
+            backgroundSize: "640px auto",
+          }}
+        />
         <LiveAuroraCanvas />
-        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-[#090611]/25"></div>
+        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-[#1c0836]/20"></div>
         <ScrollToTop />
         <ScrollReveal />
         <CardTilt />

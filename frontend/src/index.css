@@ -511,3 +511,28 @@ main .reveal,
   transform-origin: 12px 12px;
   animation: auroraOrbit 7s linear infinite;
 }
+
+/* Cross-browser subtle live drift on the Purple BAPE Camo background */
+@keyframes bapeCamoDrift {
+  0%, 100% {
+    background-position: 50% 50%;
+    transform: scale(1);
+  }
+  50% {
+    background-position: 54% 46%;
+    transform: scale(1.03);
+  }
+}
+
+.bape-camo-bg {
+  background-color: #f3e0ff;
+  animation: bapeCamoDrift 22s ease-in-out infinite;
+  will-change: transform, background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bape-camo-bg {
+    animation: none !important;
+    transform: none !important;
+  }
+}
