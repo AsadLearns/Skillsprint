@@ -4,12 +4,12 @@ import PromptStudio from "../components/PromptStudio"
 
 function PromptBuilderPage() {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-transparent text-slate-900 flex flex-col justify-between">
       <Navbar />
-      
-      <div className="flex-1 pt-6">
+
+      <main className="flex-1 pt-4">
         <PromptStudio />
-      </div>
+      </main>
 
       <Footer />
     </div>

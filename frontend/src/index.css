@@ -43,14 +43,16 @@
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] bg-indigo-50 border border-indigo-200 text-indigo-700 shadow-sm backdrop-blur-md;
   }
 
-  /* One realistic card surface, crisp bright white with high-contrast borders and subtle soft shadow */
+  /* One realistic card surface, luminous frosted glass with crisp border */
   .surface-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
     box-shadow:
-      0 4px 6px -1px rgba(0, 0, 0, 0.04),
-      0 12px 24px -4px rgba(0, 0, 0, 0.05),
-      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+      0 4px 6px -1px rgba(15, 23, 42, 0.03),
+      0 12px 28px -6px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
       translateY(var(--ty, 0px)) scale(var(--cs, 1));
     transform-style: preserve-3d;

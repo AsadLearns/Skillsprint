@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -95,7 +96,8 @@ function App() {
           </Routes>
         </div>
 
-        {/* Global Privacy/Cookie Banner, Compliance Modal, Command Palette & Focus Timer */}
+        {/* Global Privacy/Cookie Banner, Compliance Modal, Command Palette, Focus Timer & Toasts */}
+        <Toaster position="top-right" richColors closeButton />
         <CookieConsent onOpenCompliance={() => setIsComplianceOpen(true)} />
         <ComplianceModal isOpen={isComplianceOpen} onClose={() => setIsComplianceOpen(false)} />
         <CommandPalette

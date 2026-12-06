@@ -3,7 +3,7 @@ import Logo, { BrandWordmark } from './Logo'
 
 function Footer() {
   return (
-    <footer className="bg-white text-slate-600 py-16 px-6 border-t border-slate-200 relative overflow-hidden">
+    <footer className="bg-white/80 backdrop-blur-md text-slate-600 py-14 px-6 border-t border-slate-200/80 relative overflow-hidden">
       {/* Background radial gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-indigo-500/5 rounded-full blur-[90px] pointer-events-none"></div>
 
