@@ -43,16 +43,16 @@
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] bg-indigo-50 border border-indigo-200 text-indigo-700 shadow-sm backdrop-blur-md;
   }
 
-  /* Purple BAPE Streetwear Glass Card */
+  /* Purple BAPE Streetwear Glass Card + Old-Skool Polymorphic Depth */
   .surface-card {
-    background-color: rgba(18, 12, 32, 0.78);
+    background-color: rgba(18, 12, 32, 0.82);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(168, 85, 247, 0.28);
+    border: 2px solid rgba(168, 85, 247, 0.36);
     box-shadow:
-      0 8px 24px -4px rgba(0, 0, 0, 0.45),
-      0 0 28px -8px rgba(147, 51, 234, 0.25),
-      inset 0 1px 0 0 rgba(233, 213, 255, 0.12);
+      6px 6px 0px rgba(88, 28, 135, 0.72),
+      0 14px 28px -6px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 0 rgba(233, 213, 255, 0.14);
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
       translateY(var(--ty, 0px)) scale(var(--cs, 1));
     transform-style: preserve-3d;
@@ -60,6 +60,87 @@
       transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
       border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Polymorphism Organic Curves */
+  .poly-card {
+    border-radius: 30px 12px 34px 16px;
+    background: linear-gradient(145deg, rgba(24, 15, 44, 0.88) 0%, rgba(12, 8, 24, 0.92) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(192, 132, 252, 0.38);
+    transition:
+      border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease;
+  }
+
+  .poly-card:hover {
+    border-radius: 16px 34px 14px 30px;
+    border-color: rgba(244, 114, 182, 0.6);
+  }
+
+  .poly-card-alt {
+    border-radius: 14px 32px 16px 32px;
+    background: linear-gradient(145deg, rgba(24, 15, 44, 0.88) 0%, rgba(12, 8, 24, 0.92) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(192, 132, 252, 0.36);
+  }
+
+  /* Old-Skool Hard Offset Streetwear Shadow */
+  .oldskool-shadow {
+    box-shadow:
+      5px 5px 0px #581c87,
+      0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .oldskool-shadow-sm {
+    box-shadow: 3px 3px 0px #6b21a8;
+  }
+
+  .oldskool-btn {
+    border: 2px solid rgba(233, 213, 255, 0.45);
+    box-shadow: 4px 4px 0px #4c1d95;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .oldskool-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0px #7e22ce;
+  }
+
+  .oldskool-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #4c1d95;
+  }
+
+  .retro-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(250, 204, 21, 0.5);
+    box-shadow: 2px 2px 0px rgba(88, 28, 135, 0.9);
+  }
+
+  @keyframes tickerScroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-ticker {
+    display: flex;
+    width: max-content;
+    animation: tickerScroll 28s linear infinite;
+  }
+
+  .animate-ticker:hover {
+    animation-play-state: paused;
   }
 
   .surface-card.tilting {

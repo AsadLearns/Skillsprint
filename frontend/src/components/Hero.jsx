@@ -53,8 +53,11 @@ function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-6 surface-card rounded-3xl p-7 sm:p-10"
+          className="lg:col-span-6 poly-card oldskool-shadow p-7 sm:p-10"
         >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/90 text-yellow-300 text-[11px] font-bold retro-badge mb-5">
+            <span>★ OLD-SKOOL SPRINT CLUB // VERIFIED MASTERY</span>
+          </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[66px] font-bold tracking-tight leading-[1.06] mb-6 text-white font-display">
             Learn what matters. <br className="hidden sm:inline" />
             <span className="gradient-text">Finish what you start.</span>
@@ -69,7 +72,7 @@ function Hero() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleStart}
-              className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-lg shadow-purple-900/50 px-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer inline-flex items-center gap-2 group"
+              className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer inline-flex items-center gap-2 group oldskool-btn"
             >
               <span>Start a free sprint</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

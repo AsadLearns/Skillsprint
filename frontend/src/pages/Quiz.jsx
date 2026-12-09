@@ -1,311 +1,489 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
-import api from '../services/api'
-import Logo from '../components/Logo'
-import CoolHeader from '../components/CoolHeader'
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { toast } from "sonner";
+import {
+  Brain,
+  Sparkles,
+  CheckCircle2,
+  XCircle,
+  Trophy,
+  Zap,
+  ArrowRight,
+  RotateCcw,
+  LayoutDashboard,
+} from "lucide-react";
+import api from "../services/api";
+import CoolHeader from "../components/CoolHeader";
 
-const skills = ['Java', 'Python', 'React', 'Web Development', 'Node.js', 'AI/ML', 'MongoDB', 'DevOps']
+const skills = [
+  "Java",
+  "Python",
+  "React",
+  "Web Development",
+  "Node.js",
+  "AI/ML",
+  "MongoDB",
+  "DevOps",
+];
 
 const topicsBySkill = {
-  'Java': ['Variables & Data Types', 'OOP Concepts', 'Collections', 'Exception Handling', 'Threads'],
-  'Python': ['Python Basics', 'Functions', 'Lists & Dicts', 'OOP in Python', 'File Handling'],
-  'React': ['JSX Basics', 'Components & Props', 'useState Hook', 'useEffect Hook', 'React Router'],
-  'Web Development': ['HTML Basics', 'CSS Flexbox', 'JavaScript DOM', 'Responsive Design', 'APIs'],
-  'Node.js': ['Node Basics', 'Express Routes', 'Middleware', 'REST APIs', 'Authentication'],
-  'AI/ML': ['ML Basics', 'Supervised Learning', 'Neural Networks', 'Model Evaluation', 'NLP'],
-  'MongoDB': ['NoSQL Basics', 'CRUD Operations', 'Schema Design', 'Aggregation', 'Indexing'],
-  'DevOps': ['Git Basics', 'Docker', 'CI/CD', 'Kubernetes', 'Cloud Basics'],
-}
+  Java: ["OOP & Polymorphism", "Collections & Streams", "Multithreading", "JVM & Memory"],
+  Python: ["Lists & Dictionaries", "Decorators & Generators", "Asyncio", "OOP in Python"],
+  React: ["Hooks & State", "useEffect & Lifecycle", "Context & State Management", "Performance"],
+  "Web Development": ["HTML5 & Semantics", "CSS Flexbox & Grid", "Async JS & Promises", "REST & Fetch"],
+  "Node.js": ["Event Loop", "REST APIs & Express", "Middleware & Auth", "Streams & Buffers"],
+  "AI/ML": ["Supervised Learning", "Neural Networks", "Overfitting & Regularization", "LLMs & Transformers"],
+  MongoDB: ["Schema Design & Indexing", "Aggregation Pipeline", "CRUD & Operators", "Transactions"],
+  DevOps: ["Docker & CI/CD", "Kubernetes Basics", "Reverse Proxies & Nginx", "Monitoring & Logs"],
+};
 
-export default function Quiz() {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [step, setStep] = useState('select')
-  const [skill, setSkill] = useState('')
-  const [topic, setTopic] = useState('')
-  const [quiz, setQuiz] = useState(null)
-  const [answers, setAnswers] = useState({})
-  const [result, setResult] = useState(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
-  const [current, setCurrent] = useState(0)
-  const [count, setCount] = useState(5)
+function Quiz() {
+  const location = useLocation();
+  const initialSkill =
+    location.state?.skill && skills.includes(location.state.skill)
+      ? location.state.skill
+      : "React";
+  const initialTopic =
+    location.state?.topic || topicsBySkill[initialSkill]?.[0] || "";
+
+  const [step, setStep] = useState("select"); // select | quiz | result
+  const [skill, setSkill] = useState(initialSkill);
+  const [topic, setTopic] = useState(initialTopic);
+  const [count, setCount] = useState(5);
+  const [loading, setLoading] = useState(false);
+  const [quiz, setQuiz] = useState(null);
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (location.state?.resumeQuiz) {
-      const resumed = location.state.resumeQuiz
-      setQuiz(resumed)
-      const questions = Array.isArray(resumed?.questions) ? resumed.questions : []
-      if (resumed?.completed) {
-        const correct = questions.filter(q => q?.userAnswer === q?.correct).length
-        setResult({ quiz: resumed, correct, total: questions.length })
-        setStep('result')
-      } else {
-        setAnswers({})
-        setCurrent(0)
-        setStep('quiz')
-      }
-      return
+    if (location.state?.skill && skills.includes(location.state.skill)) {
+      setSkill(location.state.skill);
+      setTopic(
+        location.state.topic || topicsBySkill[location.state.skill]?.[0] || ""
+      );
     }
-    if (location.state?.skill) {
-      setSkill(location.state.skill)
-    }
-    if (location.state?.topic) {
-      setTopic(location.state.topic)
-    }
-  }, [location.state])
+  }, [location.state]);
 
   const handleGenerate = async () => {
-    if (!skill || !topic) return setError('Please select both skill and topic')
-    setError('')
-    setLoading(true)
+    setLoading(true);
+    setError("");
     try {
-      const res = await api.post('/quiz/generate', { skill, topic, count })
-      setQuiz(res.data.quiz)
-      setStep('quiz')
-      setCurrent(0)
-      setAnswers({})
+      const res = await api.post("/quiz/generate", {
+        skill,
+        topic: topic || `${skill} Fundamentals`,
+        count,
+      });
+      setQuiz(res.data);
+      setAnswers({});
+      setCurrent(0);
+      setStep("quiz");
+      toast.success(`Generated ${res.data.questions.length} ${skill} questions!`);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to generate quiz. Please try again.')
+      const msg =
+        err.response?.data?.message ||
+        "Quiz generation timed out or failed. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  const handleAnswer = (qIndex, aIndex) => {
-    setAnswers(prev => ({ ...prev, [qIndex]: aIndex }))
-  }
+  const handleSelect = (option) => {
+    setAnswers((prev) => ({ ...prev, [current]: option }));
+  };
 
   const handleSubmit = async () => {
-    if (Object.keys(answers).length < quiz.questions.length) {
-      return setError('Please answer all questions before submitting')
-    }
-    setLoading(true)
+    setLoading(true);
+    setError("");
     try {
-      const answerArray = quiz.questions.map((_, i) => answers[i] ?? -1)
-      const res = await api.put(`/quiz/${quiz._id}/submit`, { answers: answerArray })
-      setResult(res.data)
-      setQuiz(res.data.quiz)
-      setStep('result')
+      const answerArray = quiz.questions.map((_, i) => answers[i] || "");
+      const res = await api.put(`/quiz/${quiz._id}/submit`, {
+        answers: answerArray,
+      });
+      setResult(res.data);
+      setStep("result");
+      toast.success(`Quiz graded! Score: ${res.data.percentage}%`);
     } catch (err) {
-      setError('Failed to submit quiz')
+      const msg =
+        err.response?.data?.message || "Failed to submit quiz. Please retry.";
+      setError(msg);
+      toast.error(msg);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
+
+  const resetQuiz = () => {
+    setStep("select");
+    setQuiz(null);
+    setResult(null);
+    setAnswers({});
+    setError("");
+  };
+
+  const answeredCount = Object.keys(answers).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 relative overflow-hidden">
+    <div className="min-h-screen bg-transparent text-white relative overflow-hidden">
       <CoolHeader activePage="quiz" />
 
-      <div className="max-w-2xl mx-auto px-6 py-10 relative z-10">
-
-        {step === 'select' && (
-          <div>
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 mb-4 text-indigo-700 font-mono text-[10px] font-bold uppercase tracking-wider shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span>
-                AI Milestone Verification
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 relative z-10">
+        <div className="max-w-4xl mx-auto">
+          {step === "select" && (
+            <div>
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/90 text-yellow-300 text-xs font-bold retro-badge mb-4">
+                  <Brain className="w-3.5 h-3.5" />
+                  AI MILESTONE VERIFICATION
+                </div>
+                <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-3 font-display">
+                  SkillSprint{" "}
+                  <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">
+                    Quiz Studio
+                  </span>
+                </h1>
+                <p className="text-purple-100/80 font-medium text-base sm:text-lg max-w-xl mx-auto">
+                  Lock in what you learned. Pick a skill, target a topic, and test yourself with instant explanations.
+                </p>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black text-slate-950 tracking-tight mb-2 font-heading">Quiz Generator</h1>
-              <p className="text-slate-600 font-medium text-base md:text-lg max-w-lg mx-auto">Validate your concept mastery. AI generates customized assessment scenarios instantly.</p>
-            </div>
 
-            {error && (
-              <div className="bg-rose-950/40 border border-rose-900/50 text-rose-300 text-sm px-4 py-3.5 rounded-xl mb-6 text-center">
-                ⚠️ {error}
-              </div>
-            )}
+              {error && (
+                <div className="mb-6 rounded-2xl bg-red-950/85 border-2 border-red-400/50 text-red-100 text-sm px-5 py-3.5 font-medium oldskool-shadow-sm">
+                  {error}
+                </div>
+              )}
 
-            <div className="surface-card rounded-3xl border border-slate-200 bg-white p-6 mb-5 shadow-card">
-              <h2 className="text-xs font-mono font-bold text-indigo-600 uppercase tracking-widest block mb-4 ml-1">// 01. SELECT DOMAIN</h2>
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                {skills.map(s => (
-                  <button key={s} onClick={() => { setSkill(s); setTopic('') }}
-                    className={`py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 border cursor-pointer ${skill === s ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-xs' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-slate-50'}`}>
-                    {s}
-                  </button>
-                ))}
-              </div>
-              <div>
-                <label className="text-[11px] font-mono font-bold text-slate-600 uppercase tracking-wider block mb-2 ml-1">Or enter custom skill / language:</label>
-                <input type="text" value={skills.includes(skill) ? '' : skill} onChange={(e) => { setSkill(e.target.value); setTopic('') }} placeholder="e.g. Rust, Go, C++, SQL, Ruby, GraphQL..."
-                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 focus:border-indigo-500 focus:bg-white rounded-xl px-4 py-3 text-sm font-semibold transition-all outline-none"
-                />
-              </div>
-            </div>
+              <div className="poly-card oldskool-shadow p-6 sm:p-8 lg:p-10">
+                {/* Skill Selector */}
+                <div className="mb-7">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-widest text-yellow-300 mb-3">
+                    01 // Select Engineering Track
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {skills.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => {
+                          setSkill(s);
+                          setTopic(topicsBySkill[s]?.[0] || "");
+                        }}
+                        className={`py-3 px-4 rounded-2xl text-sm font-bold transition-all cursor-pointer ${
+                          skill === s
+                            ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white oldskool-btn"
+                            : "bg-[#191030]/85 text-purple-200 border-2 border-purple-500/25 hover:border-purple-400/60 hover:text-white"
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            {skill && (
-              <div className="surface-card rounded-3xl border border-slate-200 bg-white p-6 mb-5 shadow-card fade-up">
-                <h2 className="text-xs font-mono font-bold text-indigo-600 uppercase tracking-widest block mb-4 ml-1">// 02. SELECT TOPIC</h2>
-                {topicsBySkill[skill] ? (
-                  <div className="grid grid-cols-1 gap-2.5">
-                    {topicsBySkill[skill]?.map(t => (
-                      <button key={t} onClick={() => setTopic(t)}
-                        className={`py-3.5 px-5 rounded-xl font-bold text-sm transition-all duration-300 border text-left cursor-pointer ${topic === t ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-xs' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-slate-50'}`}>
+                {/* Topic Selector */}
+                <div className="mb-7">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-widest text-pink-300 mb-3">
+                    02 // Select Focus Topic
+                  </label>
+                  <div className="flex flex-wrap gap-2.5 mb-3">
+                    {(topicsBySkill[skill] || []).map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setTopic(t)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          topic === t
+                            ? "bg-purple-600 text-white border-2 border-yellow-300/70 oldskool-shadow-sm"
+                            : "bg-[#1a1132]/80 text-purple-200 border border-purple-500/30 hover:border-purple-400"
+                        }`}
+                      >
                         {t}
                       </button>
                     ))}
                   </div>
-                ) : (
-                  <div>
-                    <label className="text-[11px] font-mono font-bold text-slate-600 uppercase tracking-wider block mb-2 ml-1">Type custom topic to generate quiz on:</label>
-                    <input type="text" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. Memory management, Pointers, Concurrency, Joins..."
-                      className="w-full bg-slate-50 border border-slate-300 text-slate-900 focus:border-indigo-500 focus:bg-white rounded-xl px-4 py-3 text-sm font-semibold transition-all outline-none"
-                    />
-                  </div>
-                )}
-              </div>
-            )}
+                  <input
+                    type="text"
+                    placeholder="Or type any custom topic..."
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl bg-[#120b24]/90 border-2 border-purple-500/35 text-sm text-white placeholder-purple-300/45 focus:outline-none focus:border-pink-400 transition-colors"
+                  />
+                </div>
 
-            {skill && topic && (
-              <div className="surface-card rounded-3xl border border-slate-200 bg-white p-6 mb-6 shadow-card fade-up">
-                <h2 className="text-xs font-mono font-bold text-indigo-600 uppercase tracking-widest block mb-4 ml-1">// 03. QUESTION COUNT</h2>
-                <div className="flex gap-3">
-                  {[5, 10, 15, 20].map(n => (
-                    <button key={n} onClick={() => setCount(n)}
-                      className={`flex-1 py-3 rounded-xl font-bold text-sm transition-all duration-300 border cursor-pointer ${count === n ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-xs' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-slate-50'}`}>
-                      {n} Qs
+                {/* Question Count */}
+                <div className="mb-8">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-widest text-purple-300 mb-3">
+                    03 // Number of Questions
+                  </label>
+                  <div className="grid grid-cols-3 gap-3 max-w-sm">
+                    {[5, 7, 10].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setCount(n)}
+                        className={`py-2.5 px-4 rounded-xl text-sm font-black transition-all cursor-pointer ${
+                          count === n
+                            ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white oldskool-btn"
+                            : "bg-[#191030]/85 text-purple-200 border-2 border-purple-500/25 hover:border-purple-400"
+                        }`}
+                      >
+                        {n} Qs
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleGenerate}
+                  disabled={loading}
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 text-white font-black text-base tracking-wide oldskool-btn disabled:opacity-60 flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                  {loading ? (
+                    <>
+                      <Zap className="w-5 h-5 animate-pulse text-yellow-300" />
+                      Generating Your {skill} Quiz...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-5 h-5 text-yellow-300" />
+                      Generate {skill} Quiz ({count} Questions)
+                      <ArrowRight className="w-5 h-5" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {step === "quiz" && quiz && (
+            <div>
+              {/* Quiz Progress Header */}
+              <div className="poly-card-alt oldskool-shadow-sm p-5 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <div>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-yellow-300">
+                      {quiz.skill} // {quiz.topic}
+                    </span>
+                    <h2 className="text-lg sm:text-xl font-black text-white">
+                      Question {current + 1} of {quiz.questions.length}
+                    </h2>
+                  </div>
+                  <span className="px-3.5 py-1.5 rounded-xl bg-purple-950/90 border border-purple-400/40 font-mono text-xs font-bold text-purple-200">
+                    {answeredCount}/{quiz.questions.length} answered
+                  </span>
+                </div>
+                <div className="w-full bg-purple-950/90 h-2.5 rounded-full overflow-hidden border border-purple-500/30">
+                  <div
+                    className="bg-gradient-to-r from-purple-400 via-pink-400 to-yellow-300 h-2.5 rounded-full transition-all duration-300"
+                    style={{
+                      width: `${((current + 1) / quiz.questions.length) * 100}%`,
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Active Question Card */}
+              <div className="poly-card oldskool-shadow p-6 sm:p-8 lg:p-10 mb-6">
+                <p className="text-xl sm:text-2xl font-bold text-white leading-snug mb-7">
+                  {quiz.questions[current].question}
+                </p>
+
+                <div className="space-y-3.5">
+                  {quiz.questions[current].options.map((opt, idx) => {
+                    const selected = answers[current] === opt;
+                    const letter = String.fromCharCode(65 + idx);
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleSelect(opt)}
+                        className={`w-full text-left px-5 py-4 rounded-2xl border-2 text-sm sm:text-base transition-all flex items-center gap-3.5 cursor-pointer ${
+                          selected
+                            ? "bg-gradient-to-r from-purple-600/90 to-pink-600/80 border-yellow-300 text-white font-bold oldskool-shadow-sm"
+                            : "bg-[#170f2e]/85 border-purple-500/30 text-purple-100 hover:border-purple-400 hover:bg-[#221642]"
+                        }`}
+                      >
+                        <span
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center font-mono text-xs font-black shrink-0 ${
+                            selected
+                              ? "bg-yellow-300 text-purple-950"
+                              : "bg-purple-950 text-purple-300 border border-purple-500/40"
+                          }`}
+                        >
+                          {letter}
+                        </span>
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {error && (
+                <div className="mb-4 rounded-xl bg-red-950/85 border border-red-400/50 text-red-100 text-sm px-4 py-3">
+                  {error}
+                </div>
+              )}
+
+              {/* Navigation Controls */}
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => setCurrent((c) => Math.max(0, c - 1))}
+                  disabled={current === 0}
+                  className="px-5 py-3 rounded-xl bg-[#191030]/90 border-2 border-purple-500/35 text-sm font-bold text-purple-200 hover:text-white disabled:opacity-40 cursor-pointer"
+                >
+                  ← Previous
+                </button>
+
+                <div className="flex gap-1.5 flex-wrap justify-center">
+                  {quiz.questions.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setCurrent(i)}
+                      className={`w-8 h-8 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
+                        i === current
+                          ? "bg-pink-500 text-white border-2 border-yellow-300"
+                          : answers[i]
+                          ? "bg-purple-700 text-white border border-purple-400"
+                          : "bg-purple-950/80 text-purple-300 border border-purple-500/30"
+                      }`}
+                    >
+                      {i + 1}
                     </button>
                   ))}
                 </div>
-              </div>
-            )}
 
-            {skill && topic && (
-              <button onClick={handleGenerate} disabled={loading}
-                className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white py-4 rounded-xl font-bold text-base shadow-md hover:shadow-lg disabled:opacity-50 cursor-pointer transition-all duration-300 flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
-                    </svg>
-                    Synthesizing questions...
-                  </span>
-                ) : '⚡ Generate Quiz →'}
-              </button>
-            )}
-          </div>
-        )}
-
-        {step === 'quiz' && quiz && (
-          <div className="fade-up">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h1 className="text-2xl font-black text-slate-950 tracking-tight font-heading">{quiz.topic}</h1>
-                <p className="text-slate-500 font-mono text-xs mt-0.5 uppercase tracking-wider">{quiz.skill} · {quiz.questions.length} questions</p>
-              </div>
-              <div className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3.5 py-1.5 rounded-full shadow-xs">
-                {Object.keys(answers).length} / {quiz.questions.length} Answered
-              </div>
-            </div>
-
-            {/* Sleek Progress Bar */}
-            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-6 border border-slate-200">
-              <div
-                className="bg-gradient-to-r from-indigo-500 to-cyan-500 h-full transition-all duration-500 ease-out shadow-xs"
-                style={{ width: `${((current + 1) / quiz.questions.length) * 100}%` }}
-              />
-            </div>
-
-            {/* Pagination nodes */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {quiz.questions.map((_, i) => (
-                <button key={i} onClick={() => setCurrent(i)}
-                  className={`w-9 h-9 rounded-xl text-xs font-mono font-bold transition-all duration-300 cursor-pointer ${current === i ? 'bg-indigo-600 text-white shadow-xs' : answers[i] !== undefined ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}`}>
-                  {i + 1}
-                </button>
-              ))}
-            </div>
-
-            {/* Question Panel */}
-            <div key={current} className="surface-card rounded-3xl p-6 md:p-8 mb-6 border border-slate-200 bg-white shadow-card animate-slide-up">
-              <p className="text-[10px] text-indigo-600 font-mono font-bold uppercase tracking-wider mb-2">Question {current + 1} of {quiz.questions.length}</p>
-              <h2 className="text-xl font-bold text-slate-950 leading-snug mb-8 font-heading">{quiz.questions[current].question}</h2>
-              <div className="space-y-3">
-                {quiz.questions[current].options.map((opt, i) => (
-                  <button key={i} onClick={() => handleAnswer(current, i)}
-                    className={`w-full text-left py-3.5 px-5 rounded-xl border font-medium text-sm transition-all duration-300 cursor-pointer hover:scale-[1.01] ${answers[current] === i ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold shadow-xs' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-slate-50'}`}>
-                    <span className="font-mono font-bold mr-3 text-slate-500">{['A', 'B', 'C', 'D'][i]}.</span>{opt}
+                {current < quiz.questions.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setCurrent((c) => c + 1)}
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-bold oldskool-btn cursor-pointer"
+                  >
+                    Next →
                   </button>
-                ))}
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    disabled={loading}
+                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-sm font-black oldskool-btn cursor-pointer disabled:opacity-60"
+                  >
+                    {loading ? "Grading..." : "Submit Quiz ✓"}
+                  </button>
+                )}
               </div>
             </div>
+          )}
 
-            {error && <p className="text-rose-400 font-semibold text-sm text-center mb-4">⚠️ {error}</p>}
-
-            <div className="flex gap-3">
-              {current > 0 && (
-                <button onClick={() => setCurrent(c => c - 1)} className="flex-1 border border-slate-300 bg-white text-slate-700 py-3.5 rounded-xl font-bold text-sm hover:bg-slate-50 transition cursor-pointer shadow-xs">← Previous</button>
-              )}
-              {current < quiz.questions.length - 1 ? (
-                <button onClick={() => setCurrent(c => c + 1)} className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3.5 rounded-xl font-bold text-sm transition cursor-pointer shadow-xs">Next →</button>
-              ) : (
-                <button onClick={handleSubmit} disabled={loading || Object.keys(answers).length < quiz.questions.length}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-3.5 rounded-xl font-bold text-sm disabled:opacity-50 cursor-pointer transition shadow-md"
+          {step === "result" && result && (
+            <div>
+              {/* Score Hero Card */}
+              <div className="poly-card oldskool-shadow p-8 sm:p-10 text-center mb-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 text-yellow-300 oldskool-shadow-sm mb-4">
+                  <Trophy className="w-8 h-8" />
+                </div>
+                <div
+                  className={`text-5xl sm:text-6xl font-black mb-2 ${
+                    result.percentage >= 70
+                      ? "text-emerald-400"
+                      : result.percentage >= 50
+                      ? "text-yellow-300"
+                      : "text-pink-400"
+                  }`}
                 >
-                  {loading ? 'Evaluating...' : '✅ Submit Assessment'}
-                </button>
-              )}
-            </div>
-          </div>
-        )}
+                  {result.percentage}%
+                </div>
+                <div className="text-white font-extrabold text-xl mb-1">
+                  {result.score} out of {result.totalQuestions} correct
+                </div>
+                <p className="text-purple-200/80 text-sm mb-7 max-w-md mx-auto">
+                  {result.percentage >= 70
+                    ? "Strong mastery! You nailed the core concepts of this topic."
+                    : result.percentage >= 50
+                    ? "Solid start! Review the explanations below and try one more sprint."
+                    : "Great practice run! Read the breakdowns below to lock in every rule."}
+                </p>
 
-        {step === 'result' && quiz && result && (
-          <div className="text-center fade-up">
-            <div className="text-7xl mb-4 animate-float inline-block">
-              {result.quiz.score >= 80 ? '🎉' : result.quiz.score >= 50 ? '👍' : '💪'}
-            </div>
-            
-            {/* Luminous visual score badge */}
-            <div className="my-6 inline-flex flex-col items-center justify-center p-8 bg-white border border-slate-200 rounded-full w-48 h-48 shadow-card relative">
-              <span className={`text-5xl font-mono font-black ${result.quiz.score >= 80 ? 'text-emerald-400' : result.quiz.score >= 50 ? 'text-amber-400' : 'text-rose-400'}`}>{result.quiz.score}%</span>
-              <span className="text-[10px] text-slate-400 font-mono font-bold uppercase tracking-widest mt-1">Accuracy</span>
-            </div>
+                <div className="flex flex-wrap gap-3.5 justify-center">
+                  <button
+                    type="button"
+                    onClick={resetQuiz}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-bold oldskool-btn cursor-pointer"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    Take Another Quiz
+                  </button>
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1a1132]/90 border-2 border-purple-400/40 text-purple-100 text-sm font-bold hover:border-pink-400 hover:text-white transition-colors"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    Back to Dashboard
+                  </Link>
+                </div>
+              </div>
 
-            <h1 className="text-3xl font-extrabold text-slate-950 mb-1.5 tracking-tight font-heading">Assessment Complete</h1>
-            <p className="text-slate-600 font-medium mb-10">{result.correct} out of {result.total} answers correct · {quiz.topic}</p>
+              {/* Answer Breakdown */}
+              <div className="space-y-4">
+                {result.questions.map((q, i) => {
+                  const isCorrect = q.userAnswer === q.correctAnswer;
+                  return (
+                    <div
+                      key={i}
+                      className={`poly-card-alt oldskool-shadow-sm p-5 sm:p-6 border-2 ${
+                        isCorrect
+                          ? "border-emerald-400/50"
+                          : "border-pink-500/50"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3 mb-2">
+                        {isCorrect ? (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        ) : (
+                          <XCircle className="w-5 h-5 text-pink-400 shrink-0 mt-0.5" />
+                        )}
+                        <p className="font-bold text-white text-sm sm:text-base">
+                          {i + 1}. {q.question}
+                        </p>
+                      </div>
 
-            {/* Answer review list */}
-            <div className="space-y-4 text-left mb-10">
-              {quiz.questions.map((q, i) => {
-                const isCorrect = q.userAnswer === q.correct
-                return (
-                  <div key={i} className={`surface-card rounded-2xl p-6 border ${isCorrect ? 'border-emerald-500/20 bg-emerald-950/10' : 'border-rose-500/20 bg-rose-950/10'}`}>
-                    <p className="font-extrabold text-slate-900 mb-4 text-sm leading-tight">{i + 1}. {q.question}</p>
-                    <div className="space-y-2">
-                      {q.options.map((opt, j) => (
-                        <div key={j} className={`py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-between ${j === q.correct ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : j === q.userAnswer && !isCorrect ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'text-slate-600 bg-slate-50 border border-slate-200'}`}>
-                          <div>
-                            <span className="font-mono font-bold mr-2 text-slate-500">{['A', 'B', 'C', 'D'][j]}.</span>{opt}
-                          </div>
-                          {j === q.correct && <span className="ml-2 text-[9px] bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full font-mono font-black uppercase tracking-wider">Correct Answer</span>}
-                          {j === q.userAnswer && !isCorrect && <span className="ml-2 text-[9px] bg-rose-500 text-white px-2 py-0.5 rounded-full font-mono font-black uppercase tracking-wider">Your Pick</span>}
-                        </div>
-                      ))}
+                      <div className="pl-8 space-y-1 text-xs sm:text-sm">
+                        <p
+                          className={
+                            isCorrect
+                              ? "text-emerald-300 font-semibold"
+                              : "text-pink-300 font-semibold"
+                          }
+                        >
+                          Your answer: {q.userAnswer || "Not answered"}
+                        </p>
+                        {!isCorrect && (
+                          <p className="text-emerald-300 font-semibold">
+                            Correct answer: {q.correctAnswer}
+                          </p>
+                        )}
+                        {q.explanation && (
+                          <p className="text-purple-200/80 pt-1 leading-relaxed">
+                            {q.explanation}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
+                  );
+                })}
+              </div>
             </div>
-
-            <div className="flex gap-3">
-              <button onClick={() => { setStep('select'); setQuiz(null); setResult(null); setAnswers({}) }}
-                className="flex-1 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 py-3.5 rounded-xl font-bold text-sm transition cursor-pointer shadow-xs"
-              >
-                Take another quiz
-              </button>
-              <button onClick={() => navigate('/dashboard')}
-                className="flex-1 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white py-3.5 rounded-xl font-bold text-sm cursor-pointer transition shadow-md"
-              >
-                Back to Terminal
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
-  )
+  );
 }
+
+export default Quiz;
