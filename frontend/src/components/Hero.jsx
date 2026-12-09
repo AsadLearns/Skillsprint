@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { useAuth } from "../context/AuthContext"
 import ThreeWelcomeCanvas from "./ThreeWelcomeCanvas"
+import LivelyText from "./LivelyText"
 import {
   ArrowRight,
   CheckCircle2,
@@ -58,8 +59,8 @@ function Hero() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/90 text-yellow-300 text-[11px] font-bold retro-badge mb-5">
             <span>★ OLD-SKOOL SPRINT CLUB // VERIFIED MASTERY</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[66px] font-bold tracking-tight leading-[1.06] mb-6 text-white font-display">
-            Learn what matters. <br className="hidden sm:inline" />
+          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-extrabold tracking-tight leading-[1.06] mb-6 text-white font-display">
+            <LivelyText text="Learn what matters." /> <br className="hidden sm:inline" />
             <span className="gradient-text">Finish what you start.</span>
           </h1>
 

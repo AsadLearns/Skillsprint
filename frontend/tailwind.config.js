@@ -43,10 +43,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Outfit", "system-ui", "-apple-system", "sans-serif"],
-        heading: ["Outfit", "Plus Jakarta Sans", "sans-serif"],
-        display: ["Space Grotesk", "Outfit", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["Bricolage Grotesque", "system-ui", "-apple-system", "sans-serif"],
+        heading: ["Syne", "Bricolage Grotesque", "sans-serif"],
+        display: ["Syne", "Unbounded", "sans-serif"],
+        mono: ["Space Mono", "ui-monospace", "monospace"],
       },
       boxShadow: {
         glow: "0 0 25px -5px rgba(99, 102, 241, 0.4)",

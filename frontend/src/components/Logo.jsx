@@ -88,7 +88,7 @@ export function BrandWordmark({ className = 'text-xl' }) {
     >
       <span className="text-white inline-flex">
         {first.map((ch, idx) => (
-          <span key={`s1-${idx}`} className="logo-letter" style={{ '--i': idx }}>
+          <span key={`s1-${idx}`} className="logo-letter lively-letter" style={{ '--i': idx }}>
             {ch}
           </span>
         ))}
@@ -97,7 +97,7 @@ export function BrandWordmark({ className = 'text-xl' }) {
         {second.map((ch, idx) => (
           <span
             key={`s2-${idx}`}
-            className="logo-letter gradient-text"
+            className="logo-letter lively-letter gradient-text"
             style={{ '--i': first.length + idx }}
           >
             {ch}
