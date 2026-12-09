@@ -43,9 +43,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Bricolage Grotesque", "system-ui", "-apple-system", "sans-serif"],
-        heading: ["Syne", "Bricolage Grotesque", "sans-serif"],
-        display: ["Syne", "Unbounded", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "system-ui", "-apple-system", "sans-serif"],
+        heading: ["Dancing Script", "Caveat", "cursive"],
+        display: ["Dancing Script", "Caveat", "cursive"],
         mono: ["Space Mono", "ui-monospace", "monospace"],
       },
       boxShadow: {

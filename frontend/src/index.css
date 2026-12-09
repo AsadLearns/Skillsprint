@@ -271,14 +271,21 @@
 }
 
 body {
-  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-style: italic;
   background: #f8fafc;
   color: #0f172a;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-display, .font-heading {
-  font-family: 'Syne', 'Unbounded', sans-serif;
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-style: italic;
+}
+
+.font-mono, code, pre {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-style: italic;
 }
 
 /* Custom Scrollbars */
