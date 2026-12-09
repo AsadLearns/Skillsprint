@@ -155,21 +155,27 @@ export default function LearningGuideSection() {
         </svg>
       </div>
 
-      {/* Old-Skool Streetwear Marquee Ticker */}
-      <div className="w-full border-y-2 border-purple-500/35 bg-[#120b24]/85 backdrop-blur-md py-2.5 mb-12 overflow-hidden">
-        <div className="animate-ticker whitespace-nowrap font-mono text-xs font-bold tracking-[0.18em] uppercase text-purple-200/90 flex items-center gap-8">
+      {/* Human-Made Animated Pill Ribbon */}
+      <div className="w-full py-3 mb-12 overflow-hidden">
+        <div className="animate-ticker items-center gap-4 px-4">
           {[...Array(2)].map((_, idx) => (
-            <div key={idx} className="flex items-center gap-8">
-              <span className="text-yellow-300">★ NO WALLS OF TEXT</span>
-              <span>//</span>
-              <span>PLAIN-ENGLISH CONCEPTS</span>
-              <span>//</span>
-              <span className="text-pink-300">REAL-WORLD ANALOGIES</span>
-              <span>//</span>
-              <span>3-RULE CHEAT SHEETS</span>
-              <span>//</span>
-              <span className="text-purple-300">INSTANT QUIZ VERIFICATION</span>
-              <span>//</span>
+            <div key={idx} className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1033]/85 border border-purple-400/35 text-sm font-semibold text-purple-100 shadow-sm hover:border-pink-400 hover:-translate-y-0.5 transition-all">
+                <BookOpen className="w-4 h-4 text-purple-300" />
+                Clear Explanations
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1033]/85 border border-yellow-300/35 text-sm font-semibold text-yellow-200 shadow-sm hover:border-yellow-300 hover:-translate-y-0.5 transition-all">
+                <Lightbulb className="w-4 h-4 text-yellow-300" />
+                Everyday Analogies
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1033]/85 border border-pink-400/35 text-sm font-semibold text-pink-200 shadow-sm hover:border-pink-300 hover:-translate-y-0.5 transition-all">
+                <CheckCircle2 className="w-4 h-4 text-pink-300" />
+                3-Rule Cheat Sheets
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1033]/85 border border-emerald-400/35 text-sm font-semibold text-emerald-200 shadow-sm hover:border-emerald-300 hover:-translate-y-0.5 transition-all">
+                <Sparkles className="w-4 h-4 text-emerald-300" />
+                Instant Practice Quizzes
+              </span>
             </div>
           ))}
         </div>
@@ -222,15 +228,15 @@ export default function LearningGuideSection() {
         <div className="poly-card oldskool-shadow p-6 sm:p-8 lg:p-10">
           {/* Card Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-purple-400/20">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-white oldskool-shadow-sm">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/30 to-pink-500/30 border border-purple-400/40 flex items-center justify-center text-pink-200">
                 <ActiveIcon className="w-6 h-6" />
               </div>
               <div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-yellow-300">
-                  {current.badge}
+                <span className="inline-block text-xs font-semibold text-purple-300 mb-0.5">
+                  Core Track {TRACKS.findIndex((t) => t.id === activeId) + 1} of {TRACKS.length}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
                   {current.label}
                 </h3>
               </div>
@@ -239,10 +245,10 @@ export default function LearningGuideSection() {
             <Link
               to="/quiz"
               state={{ skill: current.skill, topic: current.topic }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 text-white font-bold text-sm oldskool-btn"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600/80 hover:bg-purple-500 border border-purple-300/40 text-white font-semibold text-sm transition-all shadow-md hover:-translate-y-0.5"
             >
               <Sparkles className="w-4 h-4 text-yellow-300" />
-              Quiz Yourself on {current.skill}
+              Practice {current.skill}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

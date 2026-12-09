@@ -56,9 +56,6 @@ function Hero() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 poly-card oldskool-shadow p-7 sm:p-10"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/90 text-yellow-300 text-[11px] font-bold retro-badge mb-5">
-            <span>★ OLD-SKOOL SPRINT CLUB // VERIFIED MASTERY</span>
-          </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[64px] font-extrabold tracking-tight leading-[1.06] mb-6 text-white font-display">
             <LivelyText text="Learn what matters." /> <br className="hidden sm:inline" />
             <span className="gradient-text">Finish what you start.</span>
@@ -147,54 +144,76 @@ function Hero() {
               <ThreeWelcomeCanvas />
             </div>
           ) : (
-            <div className="surface-card rounded-2xl border-purple-500/35 bg-[#0c0717]/95 overflow-hidden shadow-2xl">
-              <div className="flex items-center gap-1.5 px-4 py-3 border-b border-purple-500/20 bg-purple-950/50">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
-                <span className="ml-3 font-mono text-[10px] text-purple-300 font-semibold">
-                  skillsprint-cli — v2.4.0
+            <div className="poly-card oldskool-shadow p-6 sm:p-7 overflow-hidden">
+              {/* Human-Made Study Card Header */}
+              <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-purple-400/20">
+                <div>
+                  <span className="inline-block text-[11px] font-semibold text-pink-300 mb-0.5">
+                    Active Study Plan
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                    React &amp; Modern UI Systems
+                  </h3>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-600/40 border border-purple-400/40 text-purple-100">
+                  Week 2 of 4
                 </span>
               </div>
-              <div className="p-6 font-mono text-[12px] md:text-[13px] text-purple-100">
-                <p className="text-purple-300/70 mb-1.5">
-                  $ <span className="text-fuchsia-400 font-bold">sprint compile</span>{" "}
-                  <span className="text-purple-300">--track</span> react-systems{" "}
-                  <span className="text-purple-300">--tier</span> senior
-                </p>
-                <p className="text-emerald-400 mb-4 font-bold">
-                  ✓ 4-week dependency graph resolved
-                </p>
 
-                <div className="divide-y divide-purple-500/15 border-t border-purple-500/15">
-                  {weeks.map((w) => (
-                    <div key={w.n} className="flex items-center gap-3 py-3">
-                      <span className="text-purple-400 font-mono w-7 shrink-0">W{w.n}</span>
-                      <span className={w.state === "active" ? "text-white font-bold" : "text-purple-200/75"}>
+              {/* Clean Weekly Milestone Rows */}
+              <div className="space-y-2.5">
+                {weeks.map((w) => (
+                  <div
+                    key={w.n}
+                    className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl border transition-all duration-200 ${
+                      w.state === "active"
+                        ? "bg-purple-600/25 border-pink-400/50 shadow-sm"
+                        : "bg-[#150e28]/70 border-purple-500/20 hover:border-purple-400/40"
+                    }`}
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
+                        w.state === "done"
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                          : w.state === "active"
+                          ? "bg-gradient-to-br from-purple-500 to-pink-500 text-white"
+                          : "bg-purple-950/80 text-purple-300/70 border border-purple-500/25"
+                      }`}
+                    >
+                      W{w.n}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`text-sm truncate ${
+                          w.state === "active"
+                            ? "text-white font-bold"
+                            : "text-purple-100/85 font-medium"
+                        }`}
+                      >
                         {w.topic}
-                      </span>
-                      {w.state === "done" && (
-                        <span className="ml-auto text-emerald-400 shrink-0 font-bold">done ✓</span>
-                      )}
-                      {w.state === "active" && (
-                        <span className="ml-auto flex items-center gap-2 shrink-0">
-                          <span className="w-16 h-1.5 bg-purple-950 rounded-full overflow-hidden border border-purple-500/30">
-                            <span className="block w-[65%] h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></span>
-                          </span>
-                          <span className="text-fuchsia-300 font-bold">{w.pct}%</span>
-                        </span>
-                      )}
-                      {w.state === "locked" && (
-                        <span className="ml-auto text-purple-400/50 shrink-0 font-mono">queued</span>
-                      )}
+                      </p>
                     </div>
-                  ))}
-                </div>
-
-                <p className="text-purple-400 mt-4 font-mono">
-                  ${" "}
-                  <span aria-hidden="true" className="inline-block w-2 h-4 bg-fuchsia-400 align-middle animate-blink"></span>
-                </p>
+                    {w.state === "done" && (
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full shrink-0">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Done
+                      </span>
+                    )}
+                    {w.state === "active" && (
+                      <div className="flex items-center gap-2 shrink-0">
+                        <div className="w-16 h-2 bg-purple-950 rounded-full overflow-hidden border border-purple-400/30">
+                          <div className="w-[65%] h-full bg-gradient-to-r from-purple-400 to-pink-400 rounded-full" />
+                        </div>
+                        <span className="text-xs font-bold text-pink-300">{w.pct}%</span>
+                      </div>
+                    )}
+                    {w.state === "locked" && (
+                      <span className="text-xs font-medium text-purple-300/60 px-2.5 py-1 rounded-full bg-purple-950/60 shrink-0">
+                        Up next
+                      </span>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -204,16 +223,16 @@ function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.35, type: "spring", stiffness: 260, damping: 20 }}
-            className="absolute -bottom-5 -left-2 md:-left-6 rounded-2xl border border-purple-500/40 bg-[#140c28]/95 backdrop-blur-xl px-4 py-3 shadow-2xl flex items-center gap-3"
+            className="hidden sm:flex absolute -bottom-5 -left-2 md:-left-6 rounded-2xl border border-purple-400/40 bg-[#140c28]/95 backdrop-blur-xl px-4 py-3 shadow-2xl items-center gap-3"
           >
             <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
             </div>
             <div>
-              <p className="font-mono text-[10px] text-purple-300/80 uppercase tracking-wider mb-0.5">
-                Runtime Evaluation
+              <p className="text-[11px] text-purple-200/80 font-medium">
+                Milestone Check
               </p>
-              <p className="text-sm font-black text-emerald-400">PASSED · 92% VERIFIED</p>
+              <p className="text-sm font-bold text-emerald-300">92% Quiz Score</p>
             </div>
           </motion.div>
         </motion.div>
