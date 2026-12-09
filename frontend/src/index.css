@@ -194,6 +194,40 @@
     }
   }
 
+  @keyframes vinylSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .vinyl-spin {
+    animation: vinylSpin 4.5s linear infinite;
+  }
+
+  .vinyl-spin-paused {
+    animation: vinylSpin 4.5s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .vinyl-grooves {
+    background:
+      radial-gradient(circle at center, transparent 28%, rgba(255, 255, 255, 0.06) 29%, transparent 30%),
+      radial-gradient(circle at center, transparent 42%, rgba(255, 255, 255, 0.05) 43%, transparent 44%),
+      radial-gradient(circle at center, transparent 58%, rgba(255, 255, 255, 0.06) 59%, transparent 60%),
+      radial-gradient(circle at center, transparent 74%, rgba(255, 255, 255, 0.05) 75%, transparent 76%),
+      conic-gradient(from 40deg, #0b0614 0deg, #1e1035 55deg, #090510 120deg, #271248 210deg, #0b0614 290deg, #1a0d30 360deg);
+  }
+
+  .shelf-plank {
+    background: linear-gradient(180deg, #3b1f63 0%, #24113f 48%, #130824 100%);
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.6),
+      inset 0 2px 0 rgba(233, 213, 255, 0.25);
+  }
+
   .animate-ticker {
     display: flex;
     width: max-content;

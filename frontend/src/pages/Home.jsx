@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import WorkspaceLibrary from "../components/WorkspaceLibrary";
 import LearningGuideSection from "../components/LearningGuideSection";
 import PromptStudio from "../components/PromptStudio";
 import CTABanner from "../components/CTABanner";
@@ -10,6 +11,7 @@ function Home() {
     <>
       <Navbar />
       <Hero />
+      <WorkspaceLibrary />
       <LearningGuideSection />
       <PromptStudio />
       <CTABanner />

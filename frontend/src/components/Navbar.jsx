@@ -18,10 +18,10 @@ import {
 } from 'lucide-react'
 
 const navLinks = [
+  { to: '/#workspace-library', label: 'Workspace', Icon: Layers, iconClass: 'text-yellow-300' },
   { to: '/builder', label: 'AI Builder', Icon: Sparkles, iconClass: 'text-fuchsia-400', badge: 'NEW' },
   { to: '/skills', label: 'Skills', Icon: Compass, iconClass: 'text-purple-300' },
-  { to: '/features', label: 'Features', Icon: Layers, iconClass: 'text-purple-300/80' },
-  { to: '/how-it-works', label: 'Process', Icon: Cpu, iconClass: 'text-purple-300/80' },
+  { to: '/features', label: 'Features', Icon: Cpu, iconClass: 'text-purple-300/80' },
   { to: '/faq', label: 'FAQ', Icon: HelpCircle, iconClass: 'text-purple-300/80' },
 ]
 
