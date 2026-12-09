@@ -185,10 +185,6 @@ export default function LearningGuideSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/90 text-yellow-300 text-xs font-bold retro-badge mb-4">
-              <BookOpen className="w-3.5 h-3.5" />
-              STRUCTURED THEORY PLAYBOOK
-            </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
               Theory Made{" "}
               <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-yellow-200 bg-clip-text text-transparent">
@@ -233,9 +229,6 @@ export default function LearningGuideSection() {
                 <ActiveIcon className="w-6 h-6" />
               </div>
               <div>
-                <span className="inline-block text-xs font-semibold text-purple-300 mb-0.5">
-                  Core Track {TRACKS.findIndex((t) => t.id === activeId) + 1} of {TRACKS.length}
-                </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
                   {current.label}
                 </h3>
